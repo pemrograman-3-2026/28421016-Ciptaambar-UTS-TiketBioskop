@@ -68,6 +68,16 @@ export const login = async (req, res) => {
 
         const { password: userPassword, ...userData } = user;
 
+        const dataSession = JSON.stringify(userData);
+
+        res.cookie('user', dataSession, {
+            httpOnly: false,
+            secure: false,
+            sameSite: "lax",
+            path: "/",
+            maxAge: 1000 * 60 * 60 * 24 * 7
+        });
+
         res.json({
             message: "Login Successfully",
             user: userData

@@ -1,8 +1,3 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
-// Get a free hosted Postgres database in seconds: `npx create-db`
-
 generator client {
   provider = "prisma-client-js"
 }
@@ -26,21 +21,39 @@ model User {
 }
 
 model Movie {
+  id        Int        @id @default(autoincrement())
+  judul     String
+  genre     String
+  durasi    Int
+  image     String?
+  rating    Float      @default(0)
+  ageRating String     @default("SU")
+  director  String
+  synopsis  String     @db.Text
+  lokasi    String
+  harga     Int        @default(0)
+  schedules Schedule[]
+  tickets   Ticket[]
+}
+
+model Schedule {
   id      Int      @id @default(autoincrement())
-  judul   String
-  genre   String
-  durasi  Int
+  movieId Int
+  tanggal DateTime
+  jam     String
+  movie   Movie    @relation(fields: [movieId], references: [id], onDelete: Cascade)
   tickets Ticket[]
 }
 
 model Ticket {
   id           Int      @id @default(autoincrement())
   jumlahTiket  Int
-  tanggalPesan DateTime
-
-  userId  Int
-  movieId Int
-
-  user  User  @relation(fields: [userId], references: [id])
-  movie Movie @relation(fields: [movieId], references: [id])
+  tanggalPesan DateTime @default(now())
+  userId       Int
+  movieId      Int
+  scheduleId   Int
+  seats        String   @default("")
+  user         User     @relation(fields: [userId], references: [id])
+  movie        Movie    @relation(fields: [movieId], references: [id])
+  schedule     Schedule @relation(fields: [scheduleId], references: [id])
 }

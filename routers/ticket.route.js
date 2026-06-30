@@ -1,11 +1,12 @@
 import express from "express"
-import { createTicket, getMyTickets, updateTicket, removeTicket } from "../controllers/ticket.controller.js"
+import { createTicket, getMyTickets, getAllTickets, removeTicket, getBookedSeats } from "../controllers/ticket.controller.js"
 
 const router = express.Router()
 
 router.post('/ticket', createTicket)
+router.get('/all', getAllTickets)
 router.get('/my-ticket/:userId', getMyTickets)
-router.put('/ticket/:id', updateTicket)
+router.get('/booked-seats/:scheduleId', getBookedSeats)
 router.delete('/ticket/:id', removeTicket)
 
 export default router
