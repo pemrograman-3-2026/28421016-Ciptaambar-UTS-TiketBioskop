@@ -1,5 +1,5 @@
 {
-  "name": "tiket-bioskop-api",
+  "name": "uas tiket bioskop",
   "version": "1.0.0",
   "description": "Backend API pemesanan tiket bioskop",
   "main": "index.js",
